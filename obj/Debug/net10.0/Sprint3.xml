@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Sprint3</name>
+    </assembly>
+    <members>
+        <member name="M:Sprint3.Controllers.AlunoController.Get">
+            <summary>Lista todos os alunos cadastrados.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.AlunoController.GetById(System.Int32)">
+            <summary>Busca um aluno pelo ID.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.AlunoController.GetByName(System.String)">
+            <summary>Busca alunos pelo nome.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.AlunoController.Post(Sprint3.DTOs.Request.AlunoRequest)">
+            <summary>Cadastra um novo aluno.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.AlunoController.Put(System.Int32,Sprint3.DTOs.Request.AlunoRequest)">
+            <summary>Atualiza os dados de um aluno.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.AlunoController.Delete(System.Int32)">
+            <summary>Remove um aluno pelo ID.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.AuthController.Login(Sprint3.DTOs.Request.LoginRequest)">
+            <summary>
+            Realiza login e retorna um token JWT.
+            </summary>
+            <param name="request">Email e senha do usuário.</param>
+            <returns>Token JWT para acessar os endpoints protegidos.</returns>
+        </member>
+        <member name="M:Sprint3.Controllers.DisciplinaController.Get">
+            <summary>Lista todas as disciplinas cadastradas.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.DisciplinaController.GetById(System.Int32)">
+            <summary>Busca uma disciplina pelo ID.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.DisciplinaController.Post(Sprint3.DTOs.Request.DisciplinaRequest)">
+            <summary>Cadastra uma nova disciplina usando o ID do professor responsável.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.DisciplinaController.Put(System.Int32,Sprint3.DTOs.Request.DisciplinaRequest)">
+            <summary>Atualiza uma disciplina usando o ID do professor responsável.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.DisciplinaController.Delete(System.Int32)">
+            <summary>Remove uma disciplina pelo ID.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.NotaController.Get">
+            <summary>Lista todas as notas cadastradas.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.NotaController.GetById(System.Int32)">
+            <summary>Busca uma nota pelo ID.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.NotaController.GetByAluno(System.Int32)">
+            <summary>Lista as notas de um aluno específico.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.NotaController.Post(Sprint3.DTOs.Request.NotaRequest)">
+            <summary>Cadastra uma nova nota usando IDs de aluno e disciplina.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.NotaController.Put(System.Int32,Sprint3.DTOs.Request.NotaRequest)">
+            <summary>Atualiza uma nota usando IDs de aluno e disciplina.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.NotaController.Delete(System.Int32)">
+            <summary>Remove uma nota pelo ID.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.ProfessorController.Get">
+            <summary>Lista todos os professores cadastrados.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.ProfessorController.GetById(System.Int32)">
+            <summary>Busca um professor pelo ID.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.ProfessorController.GetByName(System.String)">
+            <summary>Busca um professor pelo nome.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.ProfessorController.Post(Sprint3.DTOs.Request.ProfessorRequest)">
+            <summary>Cadastra um novo professor.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.ProfessorController.Put(System.Int32,Sprint3.DTOs.Request.ProfessorRequest)">
+            <summary>Atualiza os dados de um professor.</summary>
+        </member>
+        <member name="M:Sprint3.Controllers.ProfessorController.Delete(System.Int32)">
+            <summary>Remove um professor pelo ID.</summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+    </members>
+</doc>

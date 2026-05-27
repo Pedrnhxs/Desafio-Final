@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint3 - Sistema Acadêmico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sigaa-shell">
+        <header class="sigaa-topline">
+            <div class="system-title">SPRINT3 - SIGAA - Sistema Integrado de Gestão de Atividades Acadêmicas</div>
+            <div class="top-actions"><span>A+</span><span>A-</span><a class="top-link" target="_blank" href="https://www.ford.com.br/fale-conosco/">Ajuda?</a><button id="logoutButton" type="button" class="logout-link hidden">SAIR</button></div>
+        </header>
+
+        <section class="user-strip">
+            <div class="user-left">
+                <label class="photo-upload" title="Clique para aplicar uma foto pequena">
+                    <input id="profilePhotoInput" type="file" accept="image/*">
+                    <img id="profilePhoto" alt="Foto do usuário">
+                    <span id="profileInitials">S3</span>
+                </label>
+                <div>
+                    <strong id="userNameHeader">USUÁRIO NÃO AUTENTICADO</strong>
+                    <span>SISTEMA ACADÊMICO SPRINT3</span>
+                </div>
+            </div>
+            <div class="semester">Semestre atual: <strong>2026.1</strong></div>
+            <div class="module-buttons">
+                <button type="button" data-page="disciplinas">Disciplinas</button>
+                <button type="button" data-page="professores">Cadastrar Professor</button>
+                <button type="button" data-page="notas">Lançar Notas</button>
+                <button type="button" data-page="alunos">Cadastrar Aluno</button>
+            </div>
+        </section>
+
+        <button type="button" class="breadcrumb" data-page="dashboard">📚 Ensino</button>
+
+        <main class="portal-layout">
+            <section class="portal-main">
+                <section id="alertBox" class="alert hidden" role="alert"></section>
+
+                <section id="dashboard" class="page active">
+                    <div class="notice-box">Não há notícias cadastradas.</div>
+
+                    <div class="sigaa-panel">
+                        <div class="panel-title">Turmas do Semestre</div>
+                        <div class="update-line"><strong>Últimas Atualizações</strong><span>&lt;&lt; Parar &gt;&gt;</span></div>
+                        <p class="news-line"><strong>2026.1</strong> - Sistema Acadêmico - Sprint Final</p>
+                        <p class="news-detail">Nova notícia: A BOLSA CAIU!!!</p>
+
+                        <div class="subjects-header"><span>Componente Curricular</span><span>Local</span><span>Horário</span></div>
+                        <div class="subject-row"><strong>ALUNOS</strong><span>Sprint3 API</span><span id="countAlunos">0 registros</span></div>
+                        <div class="subject-row"><strong>PROFESSORES</strong><span>Sprint3 API</span><span id="countProfessores">0 registros</span></div>
+                        <div class="subject-row"><strong>DISCIPLINAS</strong><span>Sprint3 API</span><span id="countDisciplinas">0 registros</span></div>
+                        <div class="subject-row"><strong>NOTAS</strong><span>Sprint3 API</span><span id="countNotas">0 registros</span></div>
+                    </div>
+
+                    <div class="sigaa-panel">
+                        <div class="panel-title">Minhas Atividades</div>
+                        <div class="activity-row"><span>2026.1</span><span>Gerenciamento acadêmico</span></div>
+                        <div class="activity-row warning"><span>Hoje</span><span>Cadastre alunos, professores, disciplinas e notas usando autenticação JWT.</span></div>
+                    </div>
+
+                    <div class="forum-box">
+                        <p>Caro usuário, este ambiente é destinado ao gerenciamento acadêmico do projeto Sprint3. Utilize o menu lateral para acessar os módulos do sistema.</p>
+                        <div><button type="button" class="link-button" data-refresh="all">Atualizar dados do sistema</button></div>
+                    </div>
+                </section>
+
+                <section id="alunos" class="page">
+                    <div class="sigaa-panel">
+                        <div class="panel-title">Cadastro de Alunos</div>
+                        <form id="alunoForm" class="sigaa-form permission-admin">
+                            <input type="hidden" id="alunoId">
+                            <label>Nome do aluno<input id="alunoNome" type="text" minlength="3" maxlength="50" required></label>
+                            <label>E-mail<input id="alunoEmail" type="email" maxlength="100" pattern="^[A-Za-z0-9._%+-]+@gmail\.com$" title="Use um e-mail finalizado em @gmail.com" required></label>
+                            <div class="form-actions"><button class="btn primary" type="submit">Salvar aluno</button><button class="btn secondary" type="button" data-clear="alunoForm">Limpar</button><button class="btn secondary" type="button" data-refresh="alunos">Atualizar</button></div>
+                        </form>
+                        <div class="readonly-message hidden" data-readonly="admin">Você não possui permissão para cadastrar ou editar alunos.</div>
+                    </div>
+                    <div class="sigaa-panel"><div class="panel-title">Alunos Cadastrados</div><div class="table-actions"><input id="buscaAluno" type="search" placeholder="Buscar aluno por nome..."></div><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Notas</th><th>Média</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="alunosTable"></tbody></table></div></div>
+                </section>
+
+                <section id="professores" class="page">
+                    <div class="sigaa-panel">
+                        <div class="panel-title">Cadastro de Professores</div>
+                        <form id="professorForm" class="sigaa-form permission-admin">
+                            <input type="hidden" id="professorId">
+                            <label>Nome do professor<input id="professorNome" type="text" minlength="3" maxlength="50" required></label>
+                            <label>E-mail<input id="professorEmail" type="email" maxlength="100" pattern="^[A-Za-z0-9._%+-]+@gmail\.com$" title="Use um e-mail finalizado em @gmail.com" required></label>
+                            <div class="form-actions"><button class="btn primary" type="submit">Salvar professor</button><button class="btn secondary" type="button" data-clear="professorForm">Limpar</button><button class="btn secondary" type="button" data-refresh="professores">Atualizar</button></div>
+                        </form>
+                        <div class="readonly-message hidden" data-readonly="admin">Você não possui permissão para cadastrar ou editar professores.</div>
+                    </div>
+                    <div class="sigaa-panel"><div class="panel-title">Professores Cadastrados</div><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Disciplinas</th><th>Ações</th></tr></thead><tbody id="professoresTable"></tbody></table></div></div>
+                </section>
+
+                <section id="disciplinas" class="page">
+                    <div class="sigaa-panel">
+                        <div class="panel-title">Cadastro de Disciplinas</div>
+                        <form id="disciplinaForm" class="sigaa-form permission-professor">
+                            <input type="hidden" id="disciplinaId">
+                            <label>Nome da disciplina<input id="disciplinaNome" type="text" minlength="3" maxlength="50" required></label>
+                            <label>Professor<select id="disciplinaProfessorId" required><option value="">Selecione um professor</option></select></label>
+                            <div class="form-actions"><button class="btn primary" type="submit">Salvar disciplina</button><button class="btn secondary" type="button" data-clear="disciplinaForm">Limpar</button><button class="btn secondary" type="button" data-refresh="disciplinas">Atualizar</button></div>
+                        </form>
+                        <div class="readonly-message hidden" data-readonly="professor">Você não possui permissão para cadastrar ou editar disciplinas.</div>
+                    </div>
+                    <div class="sigaa-panel"><div class="panel-title">Disciplinas Cadastradas</div><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Disciplina</th><th>Professor</th><th>Ações</th></tr></thead><tbody id="disciplinasTable"></tbody></table></div></div>
+                </section>
+
+                <section id="notas" class="page">
+                    <div class="sigaa-panel">
+                        <div class="panel-title">Lançamento de Notas</div>
+                        <form id="notaForm" class="sigaa-form permission-professor">
+                            <input type="hidden" id="notaId">
+                            <label>Aluno<select id="notaAlunoId" required><option value="">Selecione um aluno</option></select></label>
+                            <label>Disciplina<select id="notaDisciplinaId" required><option value="">Selecione uma disciplina</option></select></label>
+                            <label>Valor<input id="notaValor" type="number" min="0" max="10" step="0.1" required></label>
+                            <div class="form-actions"><button class="btn primary" type="submit">Salvar nota</button><button class="btn secondary" type="button" data-clear="notaForm">Limpar</button><button class="btn secondary" type="button" data-refresh="notas">Atualizar</button></div>
+                        </form>
+                        <div class="readonly-message hidden" data-readonly="professor">Você não possui permissão para cadastrar ou editar notas.</div>
+                    </div>
+                    <div class="sigaa-panel"><div class="panel-title">Notas Cadastradas</div><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Aluno</th><th>Disciplina</th><th>Nota</th><th>Ações</th></tr></thead><tbody id="notasTable"></tbody></table></div></div>
+                </section>
+
+                <section id="agradecimentos" class="page thanks-page">
+                    <div class="thanks-header">
+                        <h1>Obrigado pela sua atenção</h1>
+                    </div>
+                    <div class="thanks-gallery">
+                        <img class="thanks-image" src="assets/agradecimento-1.png" alt="Agradecimento 1">
+                        <img class="thanks-image" src="assets/agradecimento-2.png" alt="Agradecimento 2">
+                        <img class="thanks-image" src="assets/agradecimento-3.png" alt="Agradecimento 3">
+                    </div>
+                </section>
+            </section>
+
+            <aside class="portal-side">
+                <div class="messages-box"><strong>Mensagens</strong><button type="button">Atualizar Foto e Perfil</button><button type="button">Meus Dados Pessoais</button></div>
+                <div class="identity-box">
+                    <strong id="sideName">SISTEMA ACADÊMICO</strong>
+                    <div class="portal-links"><a target="_blank" href="https://www.ford.com.br/content/dam/Ford/website-assets/latam/br/home/sobre-a-ford/fordenter/pdf/fbr-ford-enter-salvador.pdf">Edital do Curso</a><a target="_blank" href="https://senaicimatec.com.br/">Acesso Externo</a></div>
+                    <button type="button" class="side-action" data-page="agradecimentos">Agradecimentos</button>
+                </div>
+                <div class="institutional-box">
+                    <h3>Dados Institucionais</h3>
+                    <p><strong>Matrícula:</strong> 2025119023</p>
+                    <p><strong>Curso:</strong> Sistema Acadêmico Sprint3</p>
+                    <p><strong>Nível:</strong> Graduação</p>
+                    <p><strong>Status:</strong> <span id="apiStatus">Não autenticado</span></p>
+                    <p><strong>E-mail:</strong> <span id="sideEmail">-</span></p>
+                    <p><strong>Entrada:</strong> 2026.1</p>
+                    <hr>
+                    <p>99% Integralizado</p>
+                </div>
+                <section class="login-card">
+                    <h2>Acesso</h2>
+                    <p>Admin: <strong>admin@sprint3.com</strong>. Demais usuários: qualquer e-mail terminado em <strong>@gmail.com</strong>.</p>
+                    <form id="loginForm" class="login-form">
+                        <label>E-mail<input id="loginEmail" type="email" value="admin@sprint3.com" required></label>
+                        <label>Senha<input id="loginSenha" type="password" value="123456" required></label>
+                        <button type="submit" class="btn primary">Entrar</button>
+                    </form>
+                    <div class="quick-logins"><button type="button" data-email="admin@sprint3.com">Admin</button><button type="button" data-email="professor@gmail.com">Professor</button><button type="button" data-email="aluno@gmail.com">Aluno</button></div>
+                    <div id="authInfo" class="auth-info muted">Não autenticado.</div>
+                </section>
+            </aside>
+        </main>
+
+        <footer class="sigaa-footer">SIGAA | Sistema FIEB/Senai CIMATEC | Copyright © 2006-2026 - Sistema Acadêmico - Sprint Final</footer>
+    </div>
+    <div id="deleteModal" class="modal-backdrop hidden" role="presentation">
+        <section class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" aria-describedby="deleteModalText">
+            <div class="delete-modal-icon" aria-hidden="true">!</div>
+            <div class="delete-modal-content">
+                <h2 id="deleteModalTitle">Confirmar exclus&atilde;o</h2>
+                <p id="deleteModalText">Tem certeza que deseja excluir este registro?</p>
+                <p id="deleteModalItem" class="delete-modal-item"></p>
+            </div>
+            <div class="delete-modal-actions">
+                <button id="cancelDeleteButton" type="button" class="btn secondary">Cancelar</button>
+                <button id="confirmDeleteButton" type="button" class="btn danger">Excluir definitivamente</button>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
